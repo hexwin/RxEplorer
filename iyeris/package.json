@@ -49,6 +49,8 @@
     "tauri": "tauri",
     "tauri:dev": "npm run sync-version && npm run copy-vendor && tauri dev",
     "tauri:bundle:linux": "npm run sync-version && npm run copy-vendor && npm run build && node scripts/tauri-build.js --bundles appimage",
+    "big-bundle:linux": "bash scripts/big-bundle-linux.sh",
+    "big-bundle:linux:verify": "bash scripts/big-bundle-linux.sh --skip-tauri",
     "tauri:build": "npm run sync-version && npm run licenses && node scripts/tauri-build.js --require-tauri-signing",
     "test": "vitest run",
     "test:watch": "vitest",

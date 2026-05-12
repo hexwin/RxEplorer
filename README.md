@@ -43,6 +43,15 @@ npm ci
 npm run tauri:bundle:linux
 ```
 
+或使用 **大包脚本**（`npm ci` → 类型检查 → 单测 → Vite 构建 → 可选 Tauri AppImage）：
+
+```bash
+cd iyeris
+npm run big-bundle:linux          # 需已安装 Tauri 系统依赖 + cargo
+npm run big-bundle:linux:verify   # 仅跑到 Vite，不链 Tauri（用于无 GUI 依赖环境验证脚本）
+# 等价: bash scripts/big-bundle-linux.sh [--skip-tauri]
+```
+
 成功后常见产物路径：
 
 - `iyeris/src-tauri/target/release/bundle/appimage/` 下的 `.AppImage` 文件（可直接 `chmod +x` 后运行）。
