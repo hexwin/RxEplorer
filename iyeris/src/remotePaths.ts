@@ -83,3 +83,38 @@ export function getRememberedLocalPath(): string | null {
 export function remotePathCacheKey(target: RemoteListTarget): string {
   return `${target.rootKind}|${target.connectionId}|${target.remotePath}`;
 }
+
+/** Parent directory of a remote path (POSIX-style, leading `/`). */
+export function parentRemoteDir(remotePath: string): string {
+  const trimmed = remotePath.trim().replace(/\/+/g, '/');
+  const p = trimmed.replace(/\/+$/, '') || '/';
+  if (p === '/') return '/';
+  const i = p.lastIndexOf('/');
+  if (i <= 0) return '/';
+  return p.slice(0, i) || '/';
+}
+
+/**
+ * Build a cache/list target from connection id and either a virtual `iyeris://…` path
+ * or a plain server path.
+ */
+export function remoteTargetFromConnectionPath(
+  rootKind: 'ssh' | 'smb',
+  connectionId: string,
+  path: string
+): RemoteListTarget {
+  const v = path.trim();
+  if (v.startsWith('iyeris://')) {
+    const parsed = parseRemoteListPath(v);
+    if (
+      parsed &&
+      parsed.connectionId === connectionId &&
+      parsed.rootKind === rootKind
+    ) {
+      return parsed;
+    }
+  }
+  let r = v.replace(/\/+/g, '/');
+  if (!r.startsWith('/')) r = `/${r}`;
+  return { rootKind, connectionId, remotePath: r };
+}

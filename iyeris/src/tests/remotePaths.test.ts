@@ -7,6 +7,8 @@ import {
   isRemoteListPath,
   parseRemoteListPath,
   remotePathCacheKey,
+  parentRemoteDir,
+  remoteTargetFromConnectionPath,
 } from '../remotePaths.js';
 
 describe('remotePaths', () => {
@@ -48,5 +50,28 @@ describe('remotePaths', () => {
     expect(
       remotePathCacheKey({ rootKind: 'smb', connectionId: 'a', remotePath: '/b' })
     ).toBe('smb|a|/b');
+  });
+
+  it('parentRemoteDir', () => {
+    expect(parentRemoteDir('/a/b/c')).toBe('/a/b');
+    expect(parentRemoteDir('/a')).toBe('/');
+    expect(parentRemoteDir('/')).toBe('/');
+    expect(parentRemoteDir('//a//b//')).toBe('/a');
+  });
+
+  it('remoteTargetFromConnectionPath', () => {
+    expect(
+      remoteTargetFromConnectionPath('ssh', 'x', 'iyeris://ssh/x/home/u')
+    ).toEqual({ rootKind: 'ssh', connectionId: 'x', remotePath: '/home/u' });
+    expect(remoteTargetFromConnectionPath('smb', 'y', '/docs')).toEqual({
+      rootKind: 'smb',
+      connectionId: 'y',
+      remotePath: '/docs',
+    });
+    expect(remoteTargetFromConnectionPath('smb', 'y', 'relative')).toEqual({
+      rootKind: 'smb',
+      connectionId: 'y',
+      remotePath: '/relative',
+    });
   });
 });

@@ -19,7 +19,7 @@ import type {
 } from './types';
 import { devLog, ignoreError } from './shared.js';
 import { parseRemoteListPath } from './remotePaths.js';
-import { globalRemoteListCache } from './remoteListCache.js';
+import { globalRemoteListCache, invalidateRemoteListingsAfterMutation } from './remoteListCache.js';
 
 type SpecialDirectory = 'desktop' | 'documents' | 'downloads' | 'music' | 'videos';
 type FileConflictBehavior = 'ask' | 'rename' | 'skip' | 'overwrite';
@@ -1328,18 +1328,45 @@ const tauriAPI: TauriAPI = {
       return { success: false, error: String(e) } as never;
     }
   },
-  sshDeletePath: (connectionId, remotePath, isDirectory, recursive) =>
-    wrap(() =>
+  sshDeletePath: async (connectionId, remotePath, isDirectory, recursive) => {
+    const r = await wrap(() =>
       invoke('ssh_delete_path', {
         connectionId,
         remotePath,
         isDirectory,
         recursive: recursive ?? false,
       })
-    ),
-  sshUploadFile: (connectionId, localPath, remotePath) =>
-    wrap(() => invoke('ssh_upload_file', { connectionId, localPath, remotePath })),
-  sshDisconnect: (connectionId) => wrap(() => invoke('ssh_disconnect', { connectionId })),
+    );
+    if (r.success) {
+      invalidateRemoteListingsAfterMutation(
+        globalRemoteListCache,
+        'ssh',
+        connectionId,
+        remotePath,
+        'delete',
+        { isDirectory }
+      );
+    }
+    return r;
+  },
+  sshUploadFile: async (connectionId, localPath, remotePath) => {
+    const r = await wrap(() => invoke('ssh_upload_file', { connectionId, localPath, remotePath }));
+    if (r.success) {
+      invalidateRemoteListingsAfterMutation(
+        globalRemoteListCache,
+        'ssh',
+        connectionId,
+        remotePath,
+        'upload'
+      );
+    }
+    return r;
+  },
+  sshDisconnect: async (connectionId) => {
+    const r = await wrap(() => invoke('ssh_disconnect', { connectionId }));
+    if (r.success) globalRemoteListCache.invalidateConnection(connectionId);
+    return r;
+  },
 
   smbConnect: async (params) => {
     const startedAt = nowMs();
@@ -1381,20 +1408,47 @@ const tauriAPI: TauriAPI = {
         mode: mode ?? 0o755,
       })
     ),
-  smbDeletePath: (connectionId, remotePath, isDirectory, recursive) =>
-    wrap(() =>
+  smbDeletePath: async (connectionId, remotePath, isDirectory, recursive) => {
+    const r = await wrap(() =>
       invoke('smb_delete_path', {
         connectionId,
         remotePath,
         isDirectory,
         recursive: recursive ?? false,
       })
-    ),
-  smbUploadFile: (connectionId, localPath, remotePath) =>
-    wrap(() => invoke('smb_upload_file', { connectionId, localPath, remotePath })),
+    );
+    if (r.success) {
+      invalidateRemoteListingsAfterMutation(
+        globalRemoteListCache,
+        'smb',
+        connectionId,
+        remotePath,
+        'delete',
+        { isDirectory }
+      );
+    }
+    return r;
+  },
+  smbUploadFile: async (connectionId, localPath, remotePath) => {
+    const r = await wrap(() => invoke('smb_upload_file', { connectionId, localPath, remotePath }));
+    if (r.success) {
+      invalidateRemoteListingsAfterMutation(
+        globalRemoteListCache,
+        'smb',
+        connectionId,
+        remotePath,
+        'upload'
+      );
+    }
+    return r;
+  },
   smbDownloadFile: (connectionId, remotePath, localPath) =>
     wrap(() => invoke('smb_download_file', { connectionId, remotePath, localPath })),
-  smbDisconnect: (connectionId) => wrap(() => invoke('smb_disconnect', { connectionId })),
+  smbDisconnect: async (connectionId) => {
+    const r = await wrap(() => invoke('smb_disconnect', { connectionId }));
+    if (r.success) globalRemoteListCache.invalidateConnection(connectionId);
+    return r;
+  },
 
   remoteConfigStatus: async () => {
     try {
