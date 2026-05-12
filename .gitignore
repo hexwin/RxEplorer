@@ -1,0 +1,11 @@
+# Nested clone backup (see ai-dev-docs/03-git.md)
+iyeris/.git-embedded-backup/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Optional local tooling (uncomment if needed)
+# .cursor/
