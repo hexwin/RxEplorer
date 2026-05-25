@@ -1,131 +1,86 @@
-# <p align="center">IYERIS is An alternative file browser for Windows, MacOS, and Linux!</p>
+# RxExplorer
 
-<div align="center">
-  <table>
-    <tr>
-      <td valign="middle" align="center" width="220">
-        <img src="https://tuxedo.rosie.run/assets/iyeris-icon.png"
-             alt="IYERIS logo" width="180" />
-      </td>
-      <td valign="middle" align="center">
-        <p align="center">
-  <img width="45%" height="1012" alt="IYERIS-1" src="https://prod.rosie.run/apps/iyeris/_static/v1/Color3.png" />
-&nbsp;
-<img width="45%" height="1012" alt="IYERIS-2" src="https://prod.rosie.run/apps/iyeris/_static/v1/Color1.png" />
-&nbsp;
-<img width="45%" height="1012" alt="IYERIS-9-3" src="https://prod.rosie.run/apps/iyeris/_static/v1/Color2.png" />
-</p>
-      </td>
-    </tr>
-  </table>
-</div>
-<h1 align="center">⬇️ Downloads</h1>
+本仓库在根目录包含 **IYERIS 上游克隆**（[`iyeris/`](./iyeris)），用于在此基础上扩展 SSH / SMB 远程文件能力。
 
-<div align="center">
-  <table>
-    <thead>
-      <tr>
-        <th align="center"><img height="20" src="https://github.com/user-attachments/assets/340d360e-79b1-4c70-bfab-d944085f75df" /> Windows</th>
-        <th align="center"><img height="20" src="https://github.com/user-attachments/assets/42d7e887-4616-4e8c-b1d3-e44e01340f8c" /> MacOS</th>
-        <th align="center"><img height="20" src="https://github.com/user-attachments/assets/e0cc4f33-4516-408b-9c5c-be71a3ac316b" /> Linux</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td align="center">
-          <strong>EXE: <a href="https://github.com/BurntToasters/IYERIS/releases/latest/download/IYERIS-Win-x64.exe">x64</a> / <a href="https://github.com/BurntToasters/IYERIS/releases/latest/download/IYERIS-Win-arm64.exe">arm64</a></strong>
-        </td>
-        <td align="center">
-          <strong><a href="https://github.com/BurntToasters/IYERIS/releases/latest/download/IYERIS-MacOS-universal.dmg">Universal DMG</a></strong>
-        </td>
-        <td align="center">
-          <strong>AppImage:</strong> <a href="https://github.com/BurntToasters/IYERIS/releases/latest/download/IYERIS-Linux-x86_64.AppImage">x64</a> <!--/ <a href="https://github.com/BurntToasters/IYERIS/releases/latest/download/IYERIS-Linux-arm64.AppImage">arm64</a>-->
-        </td>
-      </tr>
-      <tr>
-        <td align="center">
-          <a href="https://apps.microsoft.com/detail/9pkgd6lkcl5j?referrer=appbadge&mode=full"><img src="https://get.microsoft.com/images/en-us%20light.svg" width="150"/></a>
-        </td>
-        <td align="center">
-          <strong><a href="https://github.com/BurntToasters/IYERIS/releases/latest/download/IYERIS-MacOS-universal.zip">Universal ZIP</a></strong>
-        </td>
-        <td align="center">
-          <strong>DEB:</strong> <a href="https://github.com/BurntToasters/IYERIS/releases/latest/download/IYERIS-Linux-amd64.deb">x64</a> <!--/ <a href="https://github.com/BurntToasters/IYERIS/releases/latest/download/IYERIS-Linux-arm64.deb">arm64</a>-->
-        </td>
-      </tr>
-      <tr>
-        <td align="center">
-          <em>MSI downloads are available in the <a href="https://github.com/BurntToasters/IYERIS/releases/latest">RELEASE</a> tab.</em>
-        </td>
-        <td></td>
-        <td align="center">
-          <strong>RPM:</strong> <a href="https://github.com/BurntToasters/IYERIS/releases/latest/download/IYERIS-Linux-x86_64.rpm">x64</a> <!--/ <a href="https://github.com/BurntToasters/IYERIS/releases/latest/download/IYERIS-Linux-aarch64.rpm">arm64</a>-->
-        </td>
-      </tr>
-      <tr>
-        <td></td>
-        <td></td>
-        <td align="center">
-          <strong>Flatpak:</strong> <a href="https://github.com/BurntToasters/IYERIS/releases/latest/download/IYERIS-Linux-x86_64.flatpak">x64</a> <!--/ <a href="https://github.com/BurntToasters/IYERIS/releases/latest/download/IYERIS-Linux-aarch64.flatpak">arm64</a>-->
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+## 文档
 
-### Flatpak Installation:
-* You can use this quick command on linux to pull the latest flatpak binary from this repo and install it: <div><code>cd ~/Downloads && wget https://github.com/BurntToasters/IYERIS/releases/latest/download/IYERIS-Linux-x86_64.flatpak && flatpak install --user -y ./IYERIS-Linux-x86_64.flatpak</code></div>
+- [`ai-dev-docs/`](./ai-dev-docs)：规划与设计、AI 协作约定
+- [Git 仓库说明](./ai-dev-docs/03-git.md)：根仓库结构、`iyeris` 与上游同步注意
 
-### <p align="center">ℹ️ More information on IYERIS is available at: <b>https://iyeris.app</b></p>
+## 开发与构建
 
-# Feature List & Roadmap
+```bash
+cd iyeris
+npm ci
+npm run typecheck
+npm test
+npm run build
+```
 
-### 📌 Checkout the roadmap and more <b>[➡️HERE!](https://help.rosie.run/iyeris/en-us/feature-set-and-roadmap)</b>
+Rust / Tauri 后端（需已安装 [Rust](https://rustup.rs/)，工具链见 `iyeris/rust-toolchain.toml`）：
 
-## Customize
-### Customize the look of IYERIS with a set of our built-in themes, or use the theme editor and get creative!
-<p align="center">
-  <img width="45%" height="1012" alt="IYERIS-Color1" src="https://prod.rosie.run/apps/iyeris/_static/v1/Color1.png" />
-&nbsp;
-<img width="45%" height="1012" alt="IYERIS-Color2" src="https://prod.rosie.run/apps/iyeris/_static/v1/Color2.png" />
-&nbsp;
-<img width="45%" height="1012" alt="IYERIS-Color3" src="https://prod.rosie.run/apps/iyeris/_static/v1/Color3.png" />
-&nbsp;
-<img width="45%" height="1012" alt="IYERIS-Color4" src="https://prod.rosie.run/apps/iyeris/_static/v1/Color4.png" />
-</p>
+```bash
+cd iyeris/src-tauri
+cargo check
+```
 
-## Multiple Views
-### IYERIS supports Tile, List, and Column viewing for files.
-<p align="center">
-  <img width="45%" height="1012" alt="IYERIS-View1" src="https://prod.rosie.run/apps/iyeris/_static/v1/Browse1.png" />
-&nbsp;
-<img width="45%" height="1012" alt="IYERIS-View2" src="https://prod.rosie.run/apps/iyeris/_static/v1/Browse2.png" />
-&nbsp;
-<img width="45%" height="1012" alt="IYERIS-View3" src="https://prod.rosie.run/apps/iyeris/_static/v1/Browse3.png" />
-&nbsp;
-</p>
+本 CI 环境若未安装 `cargo`，仅运行前端 `typecheck` / `test` / `build` 亦可验证 TS 侧改动。
 
-## Archive and Compress!
-### IYERIS comes with 7zip built in allowing you to compress and uncompress files with ease! Advanced users can also choose extra compression options!
-<p align="center">
-  <img width="45%" height="1012" alt="IYERIS-Compress1" src="https://prod.rosie.run/apps/iyeris/_static/v1/Compress1.png" />
-&nbsp;
-<img width="45%" height="1012" alt="IYERIS-Compress2" src="https://prod.rosie.run/apps/iyeris/_static/v1/Compress2.png" />
-&nbsp;
-</p>
+## 打包为可运行程序（Tauri）
 
-## File Previews
-### Preview supported files, and see their file properties and permissions!
-<p align="center">
-  <img width="45%" height="1012" alt="IYERIS-View1" src="https://prod.rosie.run/apps/iyeris/_static/v1/Properties.png" />
-&nbsp;
-<img width="45%" height="1012" alt="IYERIS-View2" src="https://prod.rosie.run/apps/iyeris/_static/v1/Appearence%20Img.png" />
-&nbsp;
-<img width="45%" height="1012" alt="IYERIS-View3" src="https://prod.rosie.run/apps/iyeris/_static/v1/Appearence%20Text.png" />
-&nbsp;
-</p>
+在 **Debian / Ubuntu** 上需先安装 WebKitGTK、GTK、Samba 客户端构建依赖等（与 [Tauri Linux 前置依赖](https://v2.tauri.app/start/prerequisites/) 一致）。本仓库在 `iyeris` 内提供一键安装脚本（需 `sudo`）：
 
-# Build from source
-***MOST*** of IYERIS's deps are handled by NodeJS 22-24 by running `npm i`.<br>
-***HOWEVER***, Tauri V2 uses rust and is required for a user to manuall install if they want to build IYERIS from source. Checkout how to install rust [here](https://rust-lang.org/tools/install/).
-Please check out [build-setup.md](https://github.com/BurntToasters/IYERIS/blob/main/build-setup.md) in this repo for more info about each operating system's requirements to build IYERIS.
+```bash
+cd iyeris
+npm run setup:deb
+```
+
+然后使用 **不强制更新签名密钥** 的本地打包命令，生成 **AppImage**（默认 `x86_64-unknown-linux-gnu`）：
+
+```bash
+cd iyeris
+npm ci
+npm run tauri:bundle:linux
+```
+
+或使用 **大包脚本**（`npm ci` → 类型检查 → 单测 → Vite 构建 → 可选 Tauri AppImage）：
+
+```bash
+cd iyeris
+npm run big-bundle:linux          # 需已安装 Tauri 系统依赖 + cargo
+npm run big-bundle:linux:verify   # 仅跑到 Vite，不链 Tauri（用于无 GUI 依赖环境验证脚本）
+# 等价: bash scripts/big-bundle-linux.sh [--skip-tauri]
+```
+
+成功后常见产物路径：
+
+- `iyeris/src-tauri/target/release/bundle/appimage/` 下的 `.AppImage` 文件（可直接 `chmod +x` 后运行）。
+
+### 将 bundle 发布到本机目录（默认 `~/tool/RxExplorer`）
+
+在完成会生成 `src-tauri/target/release/bundle/` 的构建之后（例如 `npm run tauri:bundle:linux`），可把该目录下的产物（`appimage/`、`deb/` 等）复制到固定位置，便于备份或从统一路径启动：
+
+```bash
+cd iyeris
+npm run publish:tool
+# 等价: bash scripts/publish-tool-dir.sh
+# 指定目录: bash scripts/publish-tool-dir.sh /path/to/dir
+# 环境变量: RXEXPLORER_TOOL_DIR=/path/to/dir npm run publish:tool
+# 复制前先清空目标目录内容: bash scripts/publish-tool-dir.sh --clean
+```
+
+默认目标为 **`~/tool/RxExplorer`**（不存在则创建）。仅查看计划不复制：`bash scripts/publish-tool-dir.sh -n`。
+
+### 作为本机「工具」固定使用（Linux）
+
+1. **从源码每次启动（不复制到系统目录）**：装好 Rust 与 Tauri 系统依赖后，在 `iyeris` 下执行 `npm start`（即 `tauri dev`），适合开发或临时使用。
+2. **像已安装软件一样用（推荐）**：按上文打出 **AppImage** 后，将文件放到固定位置并赋予执行权限，例如：
+   ```bash
+   chmod +x /path/to/Iyeris-*.AppImage
+   mkdir -p ~/.local/bin
+   ln -sf /path/to/Iyeris-*.AppImage ~/.local/bin/iyeris
+   ```
+   确保 `~/.local/bin` 已在 `PATH` 中，之后在任意终端执行 **`iyeris`** 即可启动。也可在桌面环境为该 AppImage **「固定到收藏夹 / 创建快捷方式」**，当作日常文件管理器打开。
+3. **不装 Rust、只要浏览器里试界面**：仅 `npm run dev` 可起 Vite，但完整功能依赖 Tauri，浏览器里会缺 API；日常当工具用请用 1 或 2。更细的说明见 [`ai-dev-docs/README.md`](./ai-dev-docs/README.md)。
+
+正式发版流程（多格式包、许可证汇总、签名等）仍使用项目内 `npm run build:linux:x64` / `tauri:build` 等脚本，并需配置 `.env` 与 `TAURI_SIGNING_PRIVATE_KEY` 等环境变量，详见 `iyeris/package.json` 与 `iyeris/scripts/tauri-build.js`。

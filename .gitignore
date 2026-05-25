@@ -1,86 +1,11 @@
+# Nested clone backup (see ai-dev-docs/03-git.md)
+iyeris/.git-embedded-backup/
+
+# OS / editor
 .DS_Store
+Thumbs.db
+*.swp
+*~
 
-# Logs
-logs
-*.log
-npm-debug.log*
-
-coverage*/
-
-**/.*/
-!.github/
-!.husky/
-!.npmrc
-
-# Runtime data
-pids
-*.pid
-*.pid.lock
-
-# Dependency directories
-node_modules/
-
-# TypeScript cache
-*.tsbuildinfo
-
-# Optional npm cache directory
-.npm
-
-# Optional eslint cache
-.eslintcache
-
-# dotenv environment variable files
-.env
-.env.*
-!.env.example
-
-# Vite logs
-vite.config.js.timestamp-*
-vite.config.ts.timestamp-*
-
-# Tauri
-src-tauri/target/
-src-tauri/binaries/
-src-tauri/.cargo/
-cargo_error.txt
-
-# Build outputs
-dist/
-release/
-msstore/
-flatpak-build/
-flatpak-build-*/
-flatpak-repo/
-build-dir/
-build-dir-*/
-
-# Flatpak
-.flatpak-builder/
-*.flatpak
-
-# Test coverage
-coverage/
-*.lcov
-
-# Generated files
-licenses.json
-public/licenses.json
-
-# Vendored public assets (copied at build time via scripts/copy-vendor.js)
-public/vendor/
-public/twemoji/
-
-# Mac App Store provisioning profiles
-*.provisionprofile
-*.mobileprovision
-build/embedded.provisionprofile
-
-# Backup files
-*.bak
-
-# Diagnostic reports
-report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
-
-# Reference app
-.temp_S3-Sidekick/
-public/licenses-cargo.json
+# Optional local tooling (uncomment if needed)
+# .cursor/
